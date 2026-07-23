@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Progress Bar Desktop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-sunset-mountain">
+  <!-- Desktop Background Container -->
+  <div id="desktop-wallpaper" class="desktop-wallpaper wallpaper-sunset">
+    <!-- Overlay Gradient for Depth -->
+    <div class="wallpaper-overlay"></div>
+
+    <!-- Top HUD Toolbar -->
+    <header class="hud-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="20" x2="12" y2="10"></line>
+            <line x1="18" y1="20" x2="18" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="16"></line>
+          </svg>
+        </div>
+        <span class="brand-title">CHRONO<span class="highlight">BAR</span> DESKTOP</span>
+      </div>
+
+      <div class="hud-controls">
+        <div class="live-clock" id="live-time-display">00:00:00 AM</div>
+        <button id="toggle-sidebar-btn" class="hud-btn" title="Customize HUD & Wallpaper">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Customize
+        </button>
+        <button id="reset-positions-btn" class="hud-btn hud-btn-secondary" title="Reset Widget Positions">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          Reset Layout
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Desktop HUD Canvas (Draggable Area) -->
+    <main id="hud-canvas" class="hud-canvas">
+
+      <!-- YEAR PROGRESS WIDGET -->
+      <div id="widget-year" class="progress-widget widget-horizontal" data-widget-id="year" style="top: 80px; left: 80px;">
+        <div class="widget-header">
+          <div class="widget-title-group">
+            <span class="widget-tag">TIME HORIZON</span>
+            <h2 class="widget-title" id="year-title">YEAR: 2026</h2>
+          </div>
+          <div class="widget-actions">
+            <button class="widget-btn rotate-btn" title="Toggle Horizontal / Vertical" onclick="toggleWidgetOrientation('year')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bar-container horizontal">
+          <div class="bar-track">
+            <div class="bar-fill year-fill" id="year-bar-fill" style="width: 0%;">
+              <div class="bar-sparkle"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget-footer">
+          <span class="footer-left" id="year-subtitle-left">YEAR 2026</span>
+          <span class="footer-center" id="year-subtitle-center">JUL 23</span>
+          <span class="footer-right percentage-badge" id="year-percent">0.0% ELAPSED</span>
+        </div>
+      </div>
+
+      <!-- MONTH PROGRESS WIDGET (Vertical by default as in screenshot) -->
+      <div id="widget-month" class="progress-widget widget-vertical" data-widget-id="month" style="top: 80px; right: 100px;">
+        <div class="widget-header">
+          <div class="widget-title-group">
+            <h2 class="widget-title" id="month-title">MONTH: JULY</h2>
+            <span class="widget-tag" id="month-subtag">DAY 23 OF 31</span>
+          </div>
+          <div class="widget-actions">
+            <button class="widget-btn rotate-btn" title="Toggle Horizontal / Vertical" onclick="toggleWidgetOrientation('month')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bar-container vertical">
+          <div class="bar-track">
+            <div class="bar-fill month-fill" id="month-bar-fill" style="height: 0%;">
+              <div class="bar-sparkle"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget-footer vertical-footer">
+          <span class="footer-left" id="month-days-passed">DAY 23 OF 31</span>
+          <span class="footer-right percentage-badge" id="month-percent">0.0% PASSED</span>
+        </div>
+      </div>
+
+      <!-- WORKDAY PROGRESS WIDGET -->
+      <div id="widget-workday" class="progress-widget widget-horizontal" data-widget-id="workday" style="bottom: 100px; left: 80px;">
+        <div class="widget-header">
+          <div class="widget-title-group">
+            <h2 class="widget-title">WORKDAY</h2>
+          </div>
+          <div class="widget-time-display" id="workday-time">3:43 PM</div>
+          <div class="widget-actions">
+            <button class="widget-btn rotate-btn" title="Toggle Horizontal / Vertical" onclick="toggleWidgetOrientation('workday')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bar-container horizontal">
+          <div class="bar-track">
+            <div class="bar-fill workday-fill" id="workday-bar-fill" style="width: 0%;">
+              <div class="bar-sparkle"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget-footer">
+          <span class="footer-left" id="workday-shift-text">SHIFT: 9:00 AM - 5:00 PM</span>
+          <span class="footer-right percentage-badge" id="workday-percent">0.0% COMPLETE</span>
+        </div>
+      </div>
+
+      <!-- QUARTER PROGRESS WIDGET -->
+      <div id="widget-quarter" class="progress-widget widget-horizontal" data-widget-id="quarter" style="top: 260px; left: 80px;">
+        <div class="widget-header">
+          <div class="widget-title-group">
+            <span class="widget-tag">QUARTER</span>
+            <h2 class="widget-title" id="quarter-title">QUARTER: Q3</h2>
+          </div>
+          <div class="widget-actions">
+            <button class="widget-btn rotate-btn" title="Toggle Horizontal / Vertical" onclick="toggleWidgetOrientation('quarter')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bar-container horizontal">
+          <div class="bar-track">
+            <div class="bar-fill quarter-fill" id="quarter-bar-fill" style="width: 0%;">
+              <div class="bar-sparkle"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget-footer">
+          <span class="footer-left" id="quarter-subtitle-left">Q3 2026</span>
+          <span class="footer-center" id="quarter-subtitle-center">DAY 23 OF 92</span>
+          <span class="footer-right percentage-badge" id="quarter-percent">0.0% ELAPSED</span>
+        </div>
+      </div>
+
+      <!-- CUSTOM GOAL / COUNTDOWN WIDGET -->
+      <div id="widget-goal" class="progress-widget widget-horizontal" data-widget-id="goal" style="bottom: 260px; left: 80px;">
+        <div class="widget-header">
+          <div class="widget-title-group">
+            <span class="widget-tag">TARGET MILESTONE</span>
+            <h2 class="widget-title" id="goal-title">PROJECT LAUNCH</h2>
+          </div>
+          <div class="widget-actions">
+            <button class="widget-btn rotate-btn" title="Toggle Horizontal / Vertical" onclick="toggleWidgetOrientation('goal')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bar-container horizontal">
+          <div class="bar-track">
+            <div class="bar-fill goal-fill" id="goal-bar-fill" style="width: 0%;">
+              <div class="bar-sparkle"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget-footer">
+          <span class="footer-left" id="goal-target-date">TARGET: DEC 31, 2026</span>
+          <span class="footer-center" id="goal-days-left">161 DAYS REMAINING</span>
+          <span class="footer-right percentage-badge" id="goal-percent">0.0% COMPLETED</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Customization Sidebar Panel -->
+    <aside id="sidebar" class="sidebar-panel">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          HUD Settings Studio
+        </div>
+        <button id="close-sidebar-btn" class="close-btn">&times;</button>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Section: Active Widgets Toggle -->
+        <div class="config-group">
+          <label class="group-title">Visible Progress Widgets</label>
+          <div class="checkbox-grid">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="toggle-widget-year" checked>
+              <span class="checkmark"></span>
+              Year Progress
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" id="toggle-widget-quarter" checked>
+              <span class="checkmark"></span>
+              Quarter Progress
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" id="toggle-widget-month" checked>
+              <span class="checkmark"></span>
+              Month Progress
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" id="toggle-widget-workday" checked>
+              <span class="checkmark"></span>
+              Workday Shift
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" id="toggle-widget-goal" checked>
+              <span class="checkmark"></span>
+              Custom Target Goal
+            </label>
+          </div>
+        </div>
+
+        <!-- Section: Color & Theme Engine -->
+        <div class="config-group">
+          <label class="group-title">Aesthetic Preset Themes</label>
+          <div class="theme-picker">
+            <button class="theme-option active" data-theme="sunset-mountain">
+              <span class="theme-preview sunset-gradient"></span>
+              Sunset Mountain
+            </button>
+            <button class="theme-option" data-theme="cyberpunk-neon">
+              <span class="theme-preview cyberpunk-gradient"></span>
+              Cyberpunk Neon
+            </button>
+            <button class="theme-option" data-theme="aurora-glass">
+              <span class="theme-preview aurora-gradient"></span>
+              Aurora Glass
+            </button>
+            <button class="theme-option" data-theme="dark-cosmic">
+              <span class="theme-preview cosmic-gradient"></span>
+              Deep Cosmic
+            </button>
+            <button class="theme-option" data-theme="emerald-matrix">
+              <span class="theme-preview emerald-gradient"></span>
+              Emerald Matrix
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Wallpaper Switcher -->
+        <div class="config-group">
+          <label class="group-title">Desktop Wallpaper Background</label>
+          <div class="wallpaper-options">
+            <button class="wallpaper-btn active" data-wallpaper="sunset">Sunset Peak</button>
+            <button class="wallpaper-btn" data-wallpaper="cyberpunk">Cyber City</button>
+            <button class="wallpaper-btn" data-wallpaper="nebula">Dark Nebula</button>
+            <button class="wallpaper-btn" data-wallpaper="minimal">Slate Dark</button>
+          </div>
+          <div class="file-upload-wrapper">
+            <label for="custom-wallpaper-input" class="upload-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Upload Custom Wallpaper
+            </label>
+            <input type="file" id="custom-wallpaper-input" accept="image/*" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Section: Workday & Shift Settings -->
+        <div class="config-group">
+          <label class="group-title">Workday / Shift Schedule</label>
+          <div class="input-row">
+            <div class="input-field">
+              <label for="shift-start">Shift Start</label>
+              <input type="time" id="shift-start" value="09:00">
+            </div>
+            <div class="input-field">
+              <label for="shift-end">Shift End</label>
+              <input type="time" id="shift-end" value="17:00">
+            </div>
+          </div>
+          <div class="checkbox-single">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="exclude-weekends" checked>
+              <span class="checkmark"></span>
+              Count Weekday Hours Only
+            </label>
+          </div>
+        </div>
+
+        <!-- Section: Custom Target Goal -->
+        <div class="config-group">
+          <label class="group-title">Custom Goal / Target Deadline</label>
+          <div class="input-field">
+            <label for="goal-name-input">Goal Title</label>
+            <input type="text" id="goal-name-input" value="Project Launch">
+          </div>
+          <div class="input-row">
+            <div class="input-field">
+              <label for="goal-start-date">Start Date</label>
+              <input type="date" id="goal-start-date" value="2026-01-01">
+            </div>
+            <div class="input-field">
+              <label for="goal-target-date-input">Target Date</label>
+              <input type="date" id="goal-target-date-input" value="2026-12-31">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Decimal Precision & Effects -->
+        <div class="config-group">
+          <label class="group-title">Precision & Visual Effects</label>
+          <div class="input-field">
+            <label for="decimal-precision">Decimal Precision</label>
+            <select id="decimal-precision">
+              <option value="1">1 Decimal (e.g. 67.4%)</option>
+              <option value="2">2 Decimals (e.g. 67.42%)</option>
+              <option value="3">3 Decimals (e.g. 67.428%)</option>
+              <option value="0">Whole Integer (e.g. 67%)</option>
+            </select>
+          </div>
+          <div class="checkbox-grid">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="toggle-sparkles" checked>
+              <span class="checkmark"></span>
+              Animated Tip Glow & Sparkle
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" id="toggle-audio">
+              <span class="checkmark"></span>
+              Workday Milestone Sound Alert
+            </label>
+          </div>
+        </div>
+
+        <!-- Section: Reset & Portable Launch Helper -->
+        <div class="config-group actions-group">
+          <button id="save-settings-btn" class="hud-btn hud-btn-primary full-width">
+            Save Settings & Preferences
+          </button>
+          <p class="portable-tip">
+            💡 <strong>Portable Tip:</strong> Double click <code>launch_app.bat</code> in the app folder to run ChronoBar as a standalone borderless Windows desktop HUD!
+          </p>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

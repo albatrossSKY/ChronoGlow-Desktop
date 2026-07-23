@@ -1,0 +1,12 @@
+# PyInstaller Build Artifacts
+build/
+__pycache__/
+*.spec
+*.log
+
+# Local Configs
+.chronoglow_desktop_widget.json
+.chronobar_desktop_widget.json
+
+# Explicitly track portable executable
+!dist/ChronoGlow.exe
