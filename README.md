@@ -5,10 +5,10 @@
 ### *Ambient Glassmorphic Progress Bars directly on your Windows Desktop*
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://microsoft.com)
-[![Executable](https://img.shields.io/badge/Type-Portable%20Single--File%20EXE-brightgreen?style=for-the-badge)](file:///C:/Users/albat/.gemini/antigravity/scratch/visual_progress_bar_desktop/dist/ChronoGlow.exe)
+[![Release](https://img.shields.io/badge/Download-ChronoGlow.exe-brightgreen?style=for-the-badge&logo=github)](https://github.com/albatrossSKY/ChronoGlow-Desktop/releases/latest)
 [![GUI](https://img.shields.io/badge/GUI-PyQt6%20Glassmorphism-7B2CBF?style=for-the-badge)](https://www.qt.io/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](#license)
-[![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)](#)
+[![Status](https://img.shields.io/badge/Status-v1.0.0%20Active-success?style=for-the-badge)](#)
 
 <br/>
 
@@ -41,7 +41,7 @@ It provides real-time time horizon visual tracking for your **Year**, **Month**,
 
 ## 🛠️ Quick Start
 
-1. Download or launch [`ChronoGlow.exe`](dist/ChronoGlow.exe).
+1. Download **[`ChronoGlow.exe`](https://github.com/albatrossSKY/ChronoGlow-Desktop/releases/download/v1.0.0/ChronoGlow.exe)** from the [Releases](https://github.com/albatrossSKY/ChronoGlow-Desktop/releases) page.
 2. On first launch, the **Widget Settings** window pops up automatically so you can pick your preferred 1 or 2 progress bars.
 3. Left-click and drag the widget anywhere on your desktop.
 4. **Right-Click** anywhere on the widget (or click the System Tray icon next to the Windows clock) to open Settings, Lock Position, or Exit.
